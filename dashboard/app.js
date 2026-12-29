@@ -2,6 +2,24 @@ const $ = id => document.getElementById(id);
 let mode = 'login';
 let token = sessionStorage.getItem('mado_token');
 
+
+function activateTab(name) {
+  document.querySelectorAll('.navTab').forEach(button => {
+    button.classList.toggle('active', button.dataset.tab === name);
+  });
+  document.querySelectorAll('.tabPanel').forEach(panel => {
+    panel.hidden = panel.id !== 'tab-' + name;
+  });
+  sessionStorage.setItem('mado_active_tab', name);
+}
+
+document.querySelectorAll('.navTab').forEach(button => {
+  button.addEventListener('click', () => activateTab(button.dataset.tab));
+});
+document.querySelectorAll('[data-open-tab]').forEach(button => {
+  button.addEventListener('click', () => activateTab(button.dataset.openTab));
+});
+
 function message(id, text) {
   $(id).textContent = text || '';
 }
@@ -62,6 +80,7 @@ async function showDashboard() {
     const data = await request('/auth/dashboard');
     $('authPanel').hidden = true;
     $('dashboardPanel').hidden = false;
+    activateTab(sessionStorage.getItem('mado_active_tab') || 'overview');
     $('userName').textContent = data.user.name;
     $('userEmail').textContent = data.user.email;
     $('plan').textContent = data.user.plan.toUpperCase();

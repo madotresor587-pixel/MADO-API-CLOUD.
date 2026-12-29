@@ -1,18 +1,25 @@
 {
   "name": "mado-api-cloud",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Developer API platform with API keys, quotas, Swagger documentation and dashboard",
+  "main": "src/server.js",
   "directories": {
     "doc": "docs"
   },
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "npm run check",
+    "check": "node --check src/server.js && node --check src/docs/openapi.js && node --check src/routes/api.js && node --check src/routes/auth.js && node --check src/routes/billing.js && node --check dashboard/app.js",
     "start": "node src/server.js",
     "dev": "node --watch src/server.js"
   },
-  "keywords": [],
-  "author": "",
+  "keywords": [
+    "api",
+    "developer-platform",
+    "express",
+    "swagger",
+    "mado"
+  ],
+  "author": "MADO",
   "license": "ISC",
   "type": "module",
   "dependencies": {

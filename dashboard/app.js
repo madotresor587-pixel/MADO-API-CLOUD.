@@ -147,7 +147,64 @@ async function loadPlans() {
     heading.textContent = plan.name;
     const price = document.createElement('p');
     price.className = 'planPrice';
-    price.textContent = plan.price === 0 ? 'Gratuit' : 'Prix à définir';
+    price.textContent = plan.price === 0 ? 'Gratuit' : `${Number(plan.price).toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ${plan.currency === 'USD' ? '
+    const quota = document.createElement('p');
+    quota.textContent = Number(plan.dailyRequests).toLocaleString('fr-FR') + ' requêtes / jour';
+    const features = document.createElement('ul');
+    for (const feature of plan.features) {
+      const item = document.createElement('li');
+      item.textContent = feature;
+      features.append(item);
+    }
+    card.append(heading, price, quota, features);
+    if (plan.id === 'premium') {
+      const methods = document.createElement('p');
+      methods.className = 'muted';
+      methods.textContent = 'Carte bancaire : Visa et Mastercard';
+      card.append(methods);
+      const status = document.createElement('span');
+      status.className = 'comingSoon';
+      status.textContent = 'Bientôt disponible';
+      card.append(status);
+    } else {
+      const current = document.createElement('span');
+      current.className = 'comingSoon';
+      current.textContent = 'Formule actuelle disponible';
+      card.append(current);
+    }
+    list.append(card);
+  }
+}
+
+async function refreshStats() {
+  const data = await request('/auth/dashboard');
+  $('keyCount').textContent = data.statistics.apiKeys;
+  $('requestCount').textContent = data.statistics.requestsToday;
+}
+
+$('createKey').onclick = async () => {
+  try {
+    const data = await request('/auth/keys', { method: 'POST' });
+    message('keyMessage', 'Nouvelle clé (copie-la maintenant) : ' + data.apiKey);
+    await loadKeys();
+    await refreshStats();
+  } catch (error) {
+    message('keyMessage', error.message);
+  }
+};
+
+function logout() {
+  token = null;
+  sessionStorage.removeItem('mado_token');
+  sessionStorage.removeItem('new_api_key');
+  $('dashboardPanel').hidden = true;
+  $('authPanel').hidden = false;
+}
+
+$('logout').onclick = logout;
+if (token) showDashboard();
+else setMode('login');
+ : plan.currency} / ${plan.interval === 'week' ? 'semaine' : 'mois'}`;
     const quota = document.createElement('p');
     quota.textContent = Number(plan.dailyRequests).toLocaleString('fr-FR') + ' requêtes / jour';
     const features = document.createElement('ul');

@@ -37,11 +37,9 @@ button {
   font-weight: 700;
   cursor: pointer;
 }
+button:disabled { opacity: .6; cursor: wait; }
 .tabs button, .secondary { background: #202e46; color: white; }
-.tabs button.active, .primary {
-  background: #347fe8;
-  color: white;
-}
+.tabs button.active, .primary { background: #347fe8; color: white; }
 input {
   width: 100%;
   margin: 8px 0 17px;
@@ -82,12 +80,14 @@ form .primary { width: 100%; }
 .key small { color: #91a0b9; }
 .danger { background: #642d3b; color: white; }
 a { color: #78b1ff; }
-footer {
-  text-align: center;
-  color: #74839d;
-  padding: 25px;
-  font-size: 12px;
-}
+.planList { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+.planCard { background: #0b1322; border: 1px solid #344563; border-radius: 12px; padding: 18px; }
+.planCard h3 { margin: 0 0 8px; }
+.planPrice { font-size: 22px; font-weight: 800; margin: 8px 0; }
+.planCard ul { padding-left: 20px; color: #c5d2e7; line-height: 1.7; }
+.comingSoon { display: inline-block; margin-top: 8px; color: #9bbef3; font-size: 13px; font-weight: 700; }
+.notice { color: #d2b77d; font-size: 13px; margin-bottom: 0; }
+footer { text-align: center; color: #74839d; padding: 25px; font-size: 12px; }
 [hidden] { display: none !important; }
 @media(max-width: 480px) {
   header { align-items: flex-start; flex-direction: column; }

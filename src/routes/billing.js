@@ -16,9 +16,9 @@ const plans = [
   {
     id: 'premium',
     name: 'PREMIUM',
-    price: null,
-    currency: 'XOF',
-    interval: 'month',
+    price: 3.99,
+    currency: 'USD',
+    interval: 'week',
     dailyRequests: 50000,
     features: ['50 000 requêtes par jour', 'Toutes les fonctionnalités FREE', 'Quota prioritaire', 'Support prioritaire'],
     paymentMethods: ['Visa', 'Mastercard']
@@ -45,7 +45,7 @@ router.post('/checkout', requireUser, (req, res) => {
   return res.status(503).json({
     success: false,
     error: 'PAYMENT_PROVIDER_NOT_CONFIGURED',
-    message: 'Le paiement par carte est en préparation. Aucun paiement ni abonnement n’a été créé.',
+    message: 'Le paiement par carte à 3,99 USD par semaine est en préparation. Aucun paiement ni abonnement n’a été créé.',
     paymentMode: 'sandbox',
     acceptedMethods: ['Visa', 'Mastercard']
   });

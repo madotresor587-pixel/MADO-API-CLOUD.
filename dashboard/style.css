@@ -13,12 +13,17 @@ header {
   justify-content: space-between;
   align-items: center;
   gap: 12px;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: rgba(9,13,24,.94);
+  backdrop-filter: blur(12px);
 }
 .brand { font-size: 20px; font-weight: 900; }
 .brand span { color: #62a5ff; }
 .powered, .muted { color: #91a0b9; }
 .powered { font-size: 11px; }
-main { width: min(950px, 92%); margin: 40px auto; }
+main { width: min(1000px, 92%); margin: 32px auto; min-height: 70vh; }
 h1 { font-size: clamp(25px, 5vw, 36px); margin: 8px 0; }
 h2 { font-size: 20px; }
 .panel, .card {
@@ -36,10 +41,11 @@ button {
   padding: 12px 16px;
   font-weight: 700;
   cursor: pointer;
+  color: white;
 }
 button:disabled { opacity: .6; cursor: wait; }
-.tabs button, .secondary { background: #202e46; color: white; }
-.tabs button.active, .primary { background: #347fe8; color: white; }
+.authTabs button, .secondary { background: #202e46; }
+.authTabs button.active, .primary { background: #347fe8; }
 input {
   width: 100%;
   margin: 8px 0 17px;
@@ -59,6 +65,26 @@ form .primary { width: 100%; }
   gap: 15px;
   flex-wrap: wrap;
 }
+.mainTabs {
+  display: flex;
+  gap: 8px;
+  padding: 8px;
+  margin: 22px 0;
+  overflow-x: auto;
+  border: 1px solid #263550;
+  border-radius: 14px;
+  background: #0e1727;
+  scrollbar-width: thin;
+}
+.navTab {
+  flex: 0 0 auto;
+  background: transparent;
+  color: #aab9d0;
+  white-space: nowrap;
+}
+.navTab.active { background: #347fe8; color: white; }
+.tabPanel { animation: appear .18s ease-out; }
+@keyframes appear { from { opacity: .5; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 .stats {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
@@ -78,7 +104,7 @@ form .primary { width: 100%; }
   overflow-wrap: anywhere;
 }
 .key small { color: #91a0b9; }
-.danger { background: #642d3b; color: white; }
+.danger { background: #642d3b; }
 a { color: #78b1ff; }
 .planList { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
 .planCard { background: #0b1322; border: 1px solid #344563; border-radius: 12px; padding: 18px; }
@@ -86,10 +112,30 @@ a { color: #78b1ff; }
 .planPrice { font-size: 22px; font-weight: 800; margin: 8px 0; }
 .planCard ul { padding-left: 20px; color: #c5d2e7; line-height: 1.7; }
 .comingSoon { display: inline-block; margin-top: 8px; color: #9bbef3; font-size: 13px; font-weight: 700; }
-.notice { color: #d2b77d; font-size: 13px; margin-bottom: 0; }
+.notice { color: #d2b77d; font-size: 13px; margin-bottom: 0; line-height: 1.6; }
+.quickLinks, .linkList { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-top: 18px; }
+.quickLinks button, .linkList a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 15px;
+  border: 1px solid #2c3d59;
+  border-radius: 10px;
+  background: #0b1322;
+  color: #dce8fa;
+  text-decoration: none;
+  text-align: left;
+}
+.quickLinks button:hover, .linkList a:hover { border-color: #5798f2; background: #14233a; }
+.linkList a span, .quickLinks button span { color: #78b1ff; }
 footer { text-align: center; color: #74839d; padding: 25px; font-size: 12px; }
 [hidden] { display: none !important; }
 @media(max-width: 480px) {
   header { align-items: flex-start; flex-direction: column; }
   .panel { padding: 17px; }
+  .mainTabs { margin-left: -2%; margin-right: -2%; border-radius: 10px; }
+  .navTab { padding: 11px 13px; font-size: 13px; }
+  .welcome { align-items: flex-start; }
 }

@@ -23,7 +23,7 @@ export const openApiDocument = {
   },
   tags: [
     { name: 'System' }, { name: 'Quotes' }, { name: 'Quiz' },
-    { name: 'Tools' }, { name: 'AI' }, { name: 'Movies' }, { name: 'Weather' }, { name: 'Countries' }, { name: 'Currency' }, { name: 'Time' }, { name: 'Email' }, { name: 'E-commerce' }, { name: 'Security' }, { name: 'Catalog' }, { name: 'Account' },
+    { name: 'Tools' }, { name: 'AI' }, { name: 'Movies' }, { name: 'Music' }, { name: 'Weather' }, { name: 'Countries' }, { name: 'Currency' }, { name: 'Time' }, { name: 'Email' }, { name: 'E-commerce' }, { name: 'Security' }, { name: 'Catalog' }, { name: 'Account' },
     { name: 'Billing' }
   ],
   paths: {
@@ -47,6 +47,7 @@ export const openApiDocument = {
     "/v1/tools/json/validate": {"post":{"tags":["Tools"],"summary":"Validate JSON","security":[{"ApiKeyAuth":[]}],"requestBody":{"required":true,"content":{"application/json":{"schema":{"type":"object","required":["text"],"properties":{"text":{"type":"string","maxLength":100000}}}}}},"responses":{"200":{"description":"Valid JSON"},"400":{"description":"Invalid JSON"}}}},
     "/v1/tools/convert": {"get":{"tags":["Tools"],"summary":"Convert common measurement units","security":[{"ApiKeyAuth":[]}],"parameters":[{"in":"query","name":"value","required":true,"schema":{"type":"number"}},{"in":"query","name":"from","required":true,"schema":{"type":"string"}},{"in":"query","name":"to","required":true,"schema":{"type":"string"}}],"responses":{"200":{"description":"Converted value"},"400":{"description":"Unsupported conversion"}}}},
     "/v1/tools/slug": {"post":{"tags":["Tools"],"summary":"Create a URL-friendly slug","security":[{"ApiKeyAuth":[]}],"requestBody":{"required":true,"content":{"application/json":{"schema":{"type":"object","required":["text"],"properties":{"text":{"type":"string","maxLength":500}}}}}},"responses":{"200":{"description":"Slug"}}}},
+    '/v1/music/search': { get: { tags: ['Music'], summary: 'Search public music metadata', security: [{ ApiKeyAuth: [] }], parameters: [{ in: 'query', name: 'q', required: true, schema: { type: 'string', maxLength: 120 } }], responses: { 200: { description: 'Track metadata' }, 502: { description: 'Music provider unavailable' } } } },
     '/v1/catalog': { get: { tags: ['Catalog'], summary: 'List available API modules', security: [{ ApiKeyAuth: [] }], responses: { 200: { description: 'Catalog' } } } },
     '/v1/quotes': { get: { tags: ['Quotes'], summary: 'Get a random quote', security: [{ ApiKeyAuth: [] }], responses: { 200: { description: 'Random quote' } } } },
     '/v1/quotes/all': { get: { tags: ['Quotes'], summary: 'Get all quotes', security: [{ ApiKeyAuth: [] }], responses: { 200: { description: 'Quote collection' } } } },

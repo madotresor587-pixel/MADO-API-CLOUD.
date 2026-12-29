@@ -18,9 +18,9 @@
     <section id="authPanel" class="panel">
       <h1>Espace développeur</h1>
       <p class="muted">Connecte-toi ou crée ton compte développeur.</p>
-      <div class="tabs">
-        <button id="loginTab" class="active">Connexion</button>
-        <button id="registerTab">Inscription</button>
+      <div class="tabs authTabs">
+        <button id="loginTab" class="active" type="button">Connexion</button>
+        <button id="registerTab" type="button">Inscription</button>
       </div>
       <form id="authForm">
         <label id="nameLabel" hidden>Nom</label>
@@ -37,44 +37,87 @@
     <section id="dashboardPanel" hidden>
       <div class="welcome">
         <div>
-          <p class="muted">TABLEAU DE BORD</p>
+          <p class="muted">ESPACE DÉVELOPPEUR</p>
           <h1>Bienvenue, <span id="userName">Développeur</span></h1>
           <p id="userEmail" class="muted"></p>
         </div>
-        <button id="logout" class="secondary">Déconnexion</button>
+        <button id="logout" class="secondary" type="button">Déconnexion</button>
       </div>
 
-      <div class="stats">
-        <article class="card"><p>Abonnement</p><h2 id="plan">FREE</h2></article>
-        <article class="card"><p>Clés API actives</p><h2 id="keyCount">0</h2></article>
-        <article class="card"><p>Requêtes aujourd'hui</p><h2 id="requestCount">0</h2></article>
-        <article class="card"><p>Limite quotidienne</p><h2 id="dailyLimit">1 000</h2></article>
-      </div>
+      <nav class="mainTabs" aria-label="Navigation du tableau de bord">
+        <button class="navTab active" data-tab="overview" type="button">Vue générale</button>
+        <button class="navTab" data-tab="keys" type="button">Clés API</button>
+        <button class="navTab" data-tab="plans" type="button">Abonnements</button>
+        <button class="navTab" data-tab="docs" type="button">Documentation</button>
+        <button class="navTab" data-tab="services" type="button">Liens API</button>
+      </nav>
 
-      <section class="panel">
-        <div class="sectionHeading">
-          <div><h2>Mes clés API</h2><p class="muted">Gère les accès de tes applications.</p></div>
-          <button id="createKey" class="primary">+ Nouvelle clé</button>
+      <section class="tabPanel" id="tab-overview">
+        <div class="stats">
+          <article class="card"><p>Abonnement</p><h2 id="plan">FREE</h2></article>
+          <article class="card"><p>Clés API actives</p><h2 id="keyCount">0</h2></article>
+          <article class="card"><p>Requêtes aujourd'hui</p><h2 id="requestCount">0</h2></article>
+          <article class="card"><p>Limite quotidienne</p><h2 id="dailyLimit">1 000</h2></article>
         </div>
-        <div id="keyList"></div>
-        <p id="keyMessage" class="message" role="status"></p>
+        <section class="panel">
+          <h2>Bienvenue sur MADO API CLOUD</h2>
+          <p class="muted">Retrouve les différentes fonctions depuis les onglets ci-dessus.</p>
+          <div class="quickLinks">
+            <button type="button" data-open-tab="keys">Gérer mes clés API <span>→</span></button>
+            <button type="button" data-open-tab="plans">Voir les abonnements <span>→</span></button>
+            <button type="button" data-open-tab="docs">Ouvrir la documentation <span>→</span></button>
+            <button type="button" data-open-tab="services">Tous les liens API <span>→</span></button>
+          </div>
+        </section>
       </section>
 
-      <section class="panel">
-        <h2>Abonnements</h2>
-        <p class="muted">Consulte les limites et fonctionnalités de chaque formule.</p>
-        <div id="planList" class="planList"><p class="muted">Chargement des formules...</p></div>
-        <p class="notice">Les paiements Visa et Mastercard sont en préparation. Aucun paiement réel n'est activé pour le moment.</p>
+      <section class="tabPanel" id="tab-keys" hidden>
+        <section class="panel">
+          <div class="sectionHeading">
+            <div><h2>Mes clés API</h2><p class="muted">Gère les accès de tes applications. Une clé complète ne sera affichée qu'à sa création.</p></div>
+            <button id="createKey" class="primary" type="button">+ Nouvelle clé</button>
+          </div>
+          <div id="keyList"></div>
+          <p id="keyMessage" class="message" role="status"></p>
+        </section>
       </section>
 
-      <section class="panel">
-        <h2>Documentation</h2>
-        <p class="muted">Teste les routes et consulte les schémas de réponse.</p>
-        <a href="/docs">Ouvrir Swagger UI — documentation interactive</a>
-        <br><br>
-        <a href="/openapi.json">Télécharger la spécification OpenAPI</a>
-        <br><br>
-        <a href="/health">État du service</a>
+      <section class="tabPanel" id="tab-plans" hidden>
+        <section class="panel">
+          <h2>Abonnements</h2>
+          <p class="muted">Consulte les limites et fonctionnalités de chaque formule.</p>
+          <div id="planList" class="planList"><p class="muted">Chargement des formules...</p></div>
+          <p class="notice">Les paiements Visa et Mastercard sont en préparation. Aucun paiement réel n'est activé pour le moment.</p>
+        </section>
+      </section>
+
+      <section class="tabPanel" id="tab-docs" hidden>
+        <section class="panel">
+          <h2>Documentation développeur</h2>
+          <p class="muted">Consulte les routes, les paramètres et les schémas de réponse.</p>
+          <div class="linkList">
+            <a href="/docs" target="_blank" rel="noopener">Swagger UI — documentation interactive <span>↗</span></a>
+            <a href="/openapi.json" target="_blank" rel="noopener">Spécification OpenAPI JSON <span>↗</span></a>
+            <a href="https://github.com/madotresor587-pixel/MADO-API-CLOUD." target="_blank" rel="noopener">Dépôt GitHub du projet <span>↗</span></a>
+          </div>
+        </section>
+      </section>
+
+      <section class="tabPanel" id="tab-services" hidden>
+        <section class="panel">
+          <h2>Liens du service</h2>
+          <p class="muted">Tous les accès utiles regroupés au même endroit.</p>
+          <div class="linkList">
+            <a href="/" target="_blank" rel="noopener">Accueil et informations API <span>↗</span></a>
+            <a href="/health" target="_blank" rel="noopener">État du serveur — Health <span>↗</span></a>
+            <a href="/info" target="_blank" rel="noopener">Informations du service <span>↗</span></a>
+            <a href="/billing/plans" target="_blank" rel="noopener">Catalogue des abonnements <span>↗</span></a>
+            <a href="/v1/catalog" target="_blank" rel="noopener">Catalogue des endpoints API <span>↗</span></a>
+            <a href="/docs" target="_blank" rel="noopener">Documentation Swagger <span>↗</span></a>
+            <a href="/openapi.json" target="_blank" rel="noopener">Fichier OpenAPI <span>↗</span></a>
+          </div>
+          <p class="notice">Les routes /v1 protégées nécessitent une clé API dans l'en-tête x-api-key. Les liens locaux sont accessibles uniquement depuis ton appareil tant que le serveur tourne sur Termux.</p>
+        </section>
       </section>
     </section>
   </main>

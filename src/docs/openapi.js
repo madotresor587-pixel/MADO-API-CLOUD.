@@ -23,12 +23,15 @@ export const openApiDocument = {
   },
   tags: [
     { name: 'System' }, { name: 'Quotes' }, { name: 'Quiz' },
-    { name: 'Tools' }, { name: 'Catalog' }, { name: 'Account' },
+    { name: 'Tools' }, { name: 'AI' }, { name: 'Movies' }, { name: 'Catalog' }, { name: 'Account' },
     { name: 'Billing' }
   ],
   paths: {
     '/health': { get: { tags: ['System'], summary: 'Service health', responses: { 200: { description: 'Service status' } } } },
     '/info': { get: { tags: ['System'], summary: 'API information', responses: { 200: { description: 'Service information' } } } },
+    '/v1/ai/chat': { post: { tags: ['AI'], summary: 'Generate an AI response', security: [{ ApiKeyAuth: [] }], requestBody: { required: true, content: { 'application/json': { schema: { type: 'object', required: ['prompt'], properties: { prompt: { type: 'string', maxLength: 8000 } } } } } }, responses: { 200: { description: 'AI answer' }, 503: { description: 'AI provider not configured' } } } },
+    '/v1/movies/search': { get: { tags: ['Movies'], summary: 'Search movie metadata in French', security: [{ ApiKeyAuth: [] }], parameters: [{ in: 'query', name: 'q', required: true, schema: { type: 'string', maxLength: 120 } }], responses: { 200: { description: 'French-localized movie metadata' }, 503: { description: 'Movie provider not configured' } } } },
+    '/v1/movies/{id}': { get: { tags: ['Movies'], summary: 'Get movie details in French', security: [{ ApiKeyAuth: [] }], parameters: [{ in: 'path', name: 'id', required: true, schema: { type: 'integer' } }], responses: { 200: { description: 'Movie details' }, 404: { description: 'Movie not found' } } } },
     '/v1/catalog': { get: { tags: ['Catalog'], summary: 'List available API modules', security: [{ ApiKeyAuth: [] }], responses: { 200: { description: 'Catalog' } } } },
     '/v1/quotes': { get: { tags: ['Quotes'], summary: 'Get a random quote', security: [{ ApiKeyAuth: [] }], responses: { 200: { description: 'Random quote' } } } },
     '/v1/quotes/all': { get: { tags: ['Quotes'], summary: 'Get all quotes', security: [{ ApiKeyAuth: [] }], responses: { 200: { description: 'Quote collection' } } } },

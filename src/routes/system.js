@@ -8,7 +8,7 @@ router.get('/health', (req, res) => {
     success: true,
     service: config.name,
     status: 'operational',
-    version: '1.0.0',
+    version: '1.1.0',
     timestamp: new Date().toISOString()
   });
 });
@@ -19,7 +19,7 @@ router.get('/info', (req, res) => {
     name: config.name,
     creator: 'MADO',
     poweredBy: 'DEV TECH',
-    version: '1.0.0',
+    version: '1.1.0',
     description: 'Multifunctional developer API platform'
   });
 });

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090d18">
+  <title>MADO API CLOUD — Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="brand">MADO <span>API CLOUD</span></div>
+    <div class="powered">POWERED BY DEV TECH</div>
+  </header>
+
+  <main>
+    <section id="authPanel" class="panel">
+      <h1>Espace développeur</h1>
+      <p class="muted">Connecte-toi ou crée ton compte développeur.</p>
+
+      <div class="tabs">
+        <button id="loginTab" class="active">Connexion</button>
+        <button id="registerTab">Inscription</button>
+      </div>
+
+      <form id="authForm">
+        <label id="nameLabel" hidden>Nom</label>
+        <input id="name" placeholder="Ton nom" autocomplete="name" hidden>
+
+        <label>Email</label>
+        <input id="email" type="email" placeholder="exemple@email.com" autocomplete="email" required>
+
+        <label>Mot de passe</label>
+        <input id="password" type="password" placeholder="8 caractères minimum" autocomplete="current-password" required>
+
+        <button class="primary" type="submit" id="submitAuth">Se connecter</button>
+      </form>
+      <p id="authMessage" class="message"></p>
+    </section>
+
+    <section id="dashboardPanel" hidden>
+      <div class="welcome">
+        <div>
+          <p class="muted">TABLEAU DE BORD</p>
+          <h1>Bienvenue, <span id="userName">Développeur</span></h1>
+          <p id="userEmail" class="muted"></p>
+        </div>
+        <button id="logout" class="secondary">Déconnexion</button>
+      </div>
+
+      <div class="stats">
+        <article class="card">
+          <p>Abonnement</p>
+          <h2 id="plan">FREE</h2>
+        </article>
+        <article class="card">
+          <p>Clés API actives</p>
+          <h2 id="keyCount">0</h2>
+        </article>
+        <article class="card">
+          <p>Requêtes aujourd'hui</p>
+          <h2 id="requestCount">0</h2>
+        </article>
+        <article class="card">
+          <p>Limite quotidienne</p>
+          <h2 id="dailyLimit">1 000</h2>
+        </article>
+      </div>
+
+      <section class="panel">
+        <div class="sectionHeading">
+          <div>
+            <h2>Mes clés API</h2>
+            <p class="muted">Gère les accès de tes applications.</p>
+          </div>
+          <button id="createKey" class="primary">+ Nouvelle clé</button>
+        </div>
+        <div id="keyList"></div>
+        <p id="keyMessage" class="message"></p>
+      </section>
+
+      <section class="panel">
+        <h2>Documentation</h2>
+        <p class="muted">Découvre les routes et les fonctionnalités de MADO API CLOUD.</p>
+        <a href="/docs">Documentation API</a>
+        <br><br>
+        <a href="/openapi.json">Spécification OpenAPI</a>
+      </section>
+    </section>
+  </main>
+
+  <footer>© 2026 MADO API CLOUD · CREATED BY MADO</footer>
+  <script src="app.js"></script>
+</body>
+</html>

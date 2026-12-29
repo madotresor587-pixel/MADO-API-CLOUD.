@@ -141,7 +141,7 @@ router.get('/catalog', (req, res) => {
     creator: 'MADO',
     platform: 'MADO API CLOUD',
     categories: ['ai', 'images', 'tools', 'countries', 'quiz', 'security', 'data', 'automation', 'storage'],
-    activeModules: ['quotes', 'quiz', 'base64', 'sha256', 'uuid', 'url-encode', 'url-decode', 'json-format']
+    activeModules: ['quotes', 'quiz', 'base64', 'sha256', 'uuid', 'url-encode', 'url-decode', 'json-format', 'ai-chat', 'movies-search', 'movie-details']
   });
 });
 

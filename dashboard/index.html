@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#090d18">
+  <meta name="description" content="MADO API CLOUD — Developer dashboard and API management.">
   <title>MADO API CLOUD — Dashboard</title>
   <link rel="stylesheet" href="style.css">
 </head>
@@ -17,25 +18,20 @@
     <section id="authPanel" class="panel">
       <h1>Espace développeur</h1>
       <p class="muted">Connecte-toi ou crée ton compte développeur.</p>
-
       <div class="tabs">
         <button id="loginTab" class="active">Connexion</button>
         <button id="registerTab">Inscription</button>
       </div>
-
       <form id="authForm">
         <label id="nameLabel" hidden>Nom</label>
         <input id="name" placeholder="Ton nom" autocomplete="name" hidden>
-
         <label>Email</label>
         <input id="email" type="email" placeholder="exemple@email.com" autocomplete="email" required>
-
         <label>Mot de passe</label>
         <input id="password" type="password" placeholder="8 caractères minimum" autocomplete="current-password" required>
-
         <button class="primary" type="submit" id="submitAuth">Se connecter</button>
       </form>
-      <p id="authMessage" class="message"></p>
+      <p id="authMessage" class="message" role="status"></p>
     </section>
 
     <section id="dashboardPanel" hidden>
@@ -49,42 +45,36 @@
       </div>
 
       <div class="stats">
-        <article class="card">
-          <p>Abonnement</p>
-          <h2 id="plan">FREE</h2>
-        </article>
-        <article class="card">
-          <p>Clés API actives</p>
-          <h2 id="keyCount">0</h2>
-        </article>
-        <article class="card">
-          <p>Requêtes aujourd'hui</p>
-          <h2 id="requestCount">0</h2>
-        </article>
-        <article class="card">
-          <p>Limite quotidienne</p>
-          <h2 id="dailyLimit">1 000</h2>
-        </article>
+        <article class="card"><p>Abonnement</p><h2 id="plan">FREE</h2></article>
+        <article class="card"><p>Clés API actives</p><h2 id="keyCount">0</h2></article>
+        <article class="card"><p>Requêtes aujourd'hui</p><h2 id="requestCount">0</h2></article>
+        <article class="card"><p>Limite quotidienne</p><h2 id="dailyLimit">1 000</h2></article>
       </div>
 
       <section class="panel">
         <div class="sectionHeading">
-          <div>
-            <h2>Mes clés API</h2>
-            <p class="muted">Gère les accès de tes applications.</p>
-          </div>
+          <div><h2>Mes clés API</h2><p class="muted">Gère les accès de tes applications.</p></div>
           <button id="createKey" class="primary">+ Nouvelle clé</button>
         </div>
         <div id="keyList"></div>
-        <p id="keyMessage" class="message"></p>
+        <p id="keyMessage" class="message" role="status"></p>
+      </section>
+
+      <section class="panel">
+        <h2>Abonnements</h2>
+        <p class="muted">Consulte les limites et fonctionnalités de chaque formule.</p>
+        <div id="planList" class="planList"><p class="muted">Chargement des formules...</p></div>
+        <p class="notice">Les paiements Visa et Mastercard sont en préparation. Aucun paiement réel n'est activé pour le moment.</p>
       </section>
 
       <section class="panel">
         <h2>Documentation</h2>
-        <p class="muted">Découvre les routes et les fonctionnalités de MADO API CLOUD.</p>
-        <a href="/docs">Documentation API</a>
+        <p class="muted">Teste les routes et consulte les schémas de réponse.</p>
+        <a href="/docs">Ouvrir Swagger UI — documentation interactive</a>
         <br><br>
-        <a href="/openapi.json">Spécification OpenAPI</a>
+        <a href="/openapi.json">Télécharger la spécification OpenAPI</a>
+        <br><br>
+        <a href="/health">État du service</a>
       </section>
     </section>
   </main>

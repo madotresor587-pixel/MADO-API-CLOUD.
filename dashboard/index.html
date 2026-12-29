@@ -115,7 +115,23 @@
             <a href="/docs" target="_blank" rel="noopener">Documentation Swagger <span>↗</span></a>
             <a href="/openapi.json" target="_blank" rel="noopener">Fichier OpenAPI <span>↗</span></a>
           </div>
-          <p class="notice">Les routes /v1 protégées nécessitent une clé API dans l'en-tête x-api-key. Les liens locaux sont accessibles uniquement depuis ton appareil tant que le serveur tourne sur Termux.</p>
+          <h3>Catalogue des API disponibles</h3>
+          <p class="muted">Toutes ces routes utilisent le préfixe /v1 et nécessitent l'en-tête x-api-key.</p>
+          <div class="linkList">
+            <a href="/docs" target="_blank" rel="noopener">IA — POST /v1/ai/chat · /ai/translate · /ai/summarize <span>↗</span></a>
+            <a href="/docs" target="_blank" rel="noopener">Films — GET /v1/movies/search · /movies/{id} <span>↗</span></a>
+            <a href="/docs" target="_blank" rel="noopener">Musique — GET /v1/music/search <span>↗</span></a>
+            <a href="/docs" target="_blank" rel="noopener">Météo — GET /v1/weather?city=Abidjan <span>↗</span></a>
+            <a href="/docs" target="_blank" rel="noopener">Pays — GET /v1/countries?name=Côte-d'Ivoire <span>↗</span></a>
+            <a href="/docs" target="_blank" rel="noopener">Devises — GET /v1/currency/convert?from=EUR&to=XOF&amount=10 <span>↗</span></a>
+            <a href="/docs" target="_blank" rel="noopener">Heure — GET /v1/time?timezone=Africa/Abidjan <span>↗</span></a>
+            <a href="/docs" target="_blank" rel="noopener">QR Code — GET /v1/tools/qr?text=Hello <span>↗</span></a>
+            <a href="/docs" target="_blank" rel="noopener">Email — GET /v1/email/check?email=test@example.com <span>↗</span></a>
+            <a href="/docs" target="_blank" rel="noopener">E-commerce — POST /v1/commerce/discount · /commerce/tax <span>↗</span></a>
+            <a href="/docs" target="_blank" rel="noopener">Sécurité — GET /v1/security/password · POST /security/jwt/decode <span>↗</span></a>
+            <a href="/docs" target="_blank" rel="noopener">Développeur — JSON, slug, Base64, hash, UUID, URL et conversions <span>↗</span></a>
+          </div>
+          <p class="notice">Les routes /v1 protégées nécessitent une clé API dans l'en-tête x-api-key. Les liens locaux sont accessibles uniquement depuis ton appareil tant que le serveur tourne sur Termux. Les modules météo, pays, devises, musique, email et QR dépendent de services externes.</p>
         </section>
       </section>
     </section>

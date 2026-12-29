@@ -141,7 +141,7 @@ router.get('/catalog', (req, res) => {
     creator: 'MADO',
     platform: 'MADO API CLOUD',
     categories: ['ai', 'movies', 'music', 'weather', 'countries', 'currency', 'time', 'qr-code', 'email', 'e-commerce', 'security', 'developer-tools', 'text', 'conversion', 'quiz'],
-    activeModules: ['quotes', 'quiz', 'base64', 'sha256', 'uuid', 'url-encode', 'url-decode', 'json-format', 'json-validate', 'slug', 'unit-convert', 'qr-code', 'countries', 'weather', 'currency-convert', 'timezone', 'email-check', 'discount-calculator', 'tax-calculator', 'password-generator', 'jwt-decode', 'ai-chat', 'ai-translate', 'ai-summarize', 'movies-search', 'movie-details']
+    activeModules: ['quotes', 'quiz', 'base64', 'sha256', 'uuid', 'url-encode', 'url-decode', 'json-format', 'json-validate', 'slug', 'unit-convert', 'qr-code', 'countries', 'weather', 'currency-convert', 'timezone', 'email-check', 'discount-calculator', 'tax-calculator', 'password-generator', 'jwt-decode', 'ai-chat', 'ai-translate', 'ai-summarize', 'movies-search', 'movie-details', 'music-search']
   });
 });
 
@@ -460,6 +460,29 @@ router.post('/ai/summarize', async (req, res) => {
     const result = await geminiTask('Summarize the following text in French in at most ' + maxWords + ' words. Keep the key facts.\\n\\n' + text);
     res.json({ success: true, maxWords, ...result });
   } catch { res.status(502).json({ success: false, error: 'AI_SERVICE_UNAVAILABLE' }); }
+});
+
+
+// Recherche musicale : métadonnées publiques via iTunes Search API (pas de paroles).
+router.get('/music/search', async (req, res) => {
+  const term = typeof req.query.q === 'string' ? req.query.q.trim() : '';
+  if (!term || term.length > 120) return res.status(400).json({ success: false, error: 'INVALID_QUERY' });
+  try {
+    const url = new URL('https://itunes.apple.com/search');
+    url.search = new URLSearchParams({ term, entity: 'song', limit: '20', country: 'CI' });
+    const response = await fetch(url, { signal: AbortSignal.timeout(12000) });
+    if (!response.ok) return res.status(502).json({ success: false, error: 'MUSIC_PROVIDER_ERROR' });
+    const data = await response.json();
+    const results = (data.results || []).map(track => ({
+      id: track.trackId, title: track.trackName, artist: track.artistName,
+      album: track.collectionName, releaseDate: track.releaseDate,
+      durationMs: track.trackTimeMillis, artwork: track.artworkUrl100,
+      trackUrl: track.trackViewUrl
+    }));
+    res.json({ success: true, count: results.length, results, note: 'Métadonnées uniquement ; aucune parole protégée n’est fournie.' });
+  } catch {
+    res.status(502).json({ success: false, error: 'MUSIC_SERVICE_UNAVAILABLE' });
+  }
 });
 
 export default router;
